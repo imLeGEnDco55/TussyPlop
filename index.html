@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TussyPlop Docs</title>
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: #272727;
+    --primary: #6ee7b7;
+    --primary-dim: rgba(110,231,183,0.12);
+    --blue: #3a86ff;
+    --blue-dim: rgba(58,134,255,0.12);
+    --red: #f87171;
+    --text: #e8e8e8;
+    --muted: #666;
+    --muted2: #444;
+    --mono: 'Consolas', 'Monaco', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; }
+
+  /* ── Layout ── */
+  .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  
+  /* ── Sidebar ── */
+  aside {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: var(--surface); border-right: 1px solid var(--border);
+    padding: 28px 0; display: flex; flex-direction: column; gap: 2px;
+  }
+  .logo { padding: 0 20px 24px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+  .logo h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+  .logo span { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+  .badge { background: var(--primary-dim); color: var(--primary); font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 99px; border: 1px solid rgba(110,231,183,0.25); }
+  .nav-section { padding: 6px 20px 2px; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted2); text-transform: uppercase; margin-top: 10px; }
+  aside a { display: block; padding: 6px 20px; font-size: 13px; color: var(--muted); text-decoration: none; border-left: 2px solid transparent; transition: all .15s; }
+  aside a:hover { color: var(--text); background: var(--surface2); }
+  aside a.active { color: var(--primary); border-left-color: var(--primary); background: var(--primary-dim); }
+
+  /* ── Main ── */
+  main { padding: 60px 64px; max-width: 860px; }
+  
+  /* ── Sections ── */
+  section { margin-bottom: 80px; scroll-margin-top: 40px; }
+  
+  h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  h2 .icon { font-size: 22px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; color: var(--text); }
+  p { color: #aaa; margin-bottom: 14px; }
+  .lead { font-size: 16px; color: #bbb; line-height: 1.8; }
+
+  /* ── Hero ── */
+  .hero { padding: 48px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 64px; }
+  .hero h1 { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; background: linear-gradient(135deg, #fff 40%, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.1; margin-bottom: 16px; }
+  .hero p { font-size: 17px; color: #888; max-width: 520px; }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 500; border: 1px solid; }
+  .chip.green { background: var(--primary-dim); color: var(--primary); border-color: rgba(110,231,183,0.2); }
+  .chip.blue { background: var(--blue-dim); color: var(--blue); border-color: rgba(58,134,255,0.2); }
+  .chip.gray { background: #1e1e1e; color: #888; border-color: #333; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* ── Cards ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .card h4 { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+  /* ── Stack table ── */
+  .stack { width: 100%; border-collapse: collapse; margin: 16px 0 24px; }
+  .stack th { text-align: left; font-size: 11px; color: var(--muted2); font-weight: 600; letter-spacing: .8px; text-transform: uppercase; padding: 0 16px 10px; border-bottom: 1px solid var(--border); }
+  .stack td { padding: 12px 16px; border-bottom: 1px solid #1a1a1a; font-size: 13px; vertical-align: top; }
+  .stack tr:last-child td { border-bottom: none; }
+  .stack td:first-child { color: var(--muted); width: 110px; }
+  .stack td:nth-child(2) { font-weight: 500; }
+  .stack td:nth-child(3) { color: var(--muted); font-size: 12px; }
+  .tag { display: inline-block; background: #1e1e1e; border: 1px solid #2e2e2e; border-radius: 5px; padding: 1px 7px; font-family: var(--mono); font-size: 11px; color: #aaa; }
+
+  /* ── Code ── */
+  pre { background: #111; border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; overflow-x: auto; margin: 12px 0 20px; position: relative; }
+  code { font-family: var(--mono); font-size: 13px; line-height: 1.7; color: #cdd6f4; }
+  pre code { color: inherit; }
+  .code-label { position: absolute; top: 10px; right: 14px; font-size: 10px; color: var(--muted2); font-family: var(--mono); }
+  .kw { color: #cba6f7; } .fn { color: #89b4fa; } .str { color: #a6e3a1; }
+  .cm { color: #585b70; font-style: italic; } .num { color: #fab387; }
+  .type { color: #f9e2af; } .op { color: #89dceb; }
+
+  /* ── Flow diagram ── */
+  .flow { display: flex; align-items: center; gap: 0; margin: 20px 0 28px; flex-wrap: wrap; }
+  .flow-step { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: 12px; text-align: center; min-width: 100px; }
+  .flow-step .label { color: var(--muted); font-size: 10px; margin-bottom: 2px; }
+  .flow-step .val { font-weight: 600; font-size: 13px; }
+  .flow-step.highlight { border-color: rgba(110,231,183,0.4); background: var(--primary-dim); }
+  .flow-step.highlight .val { color: var(--primary); }
+  .arrow { color: var(--muted2); padding: 0 6px; font-size: 18px; }
+
+  /* ── Warnings / notes ── */
+  .warn { background: rgba(248,113,113,0.07); border: 1px solid rgba(248,113,113,0.2); border-radius: 10px; padding: 14px 18px; margin: 16px 0; display: flex; gap: 10px; }
+  .warn .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .warn p { color: #f87171; margin: 0; font-size: 13px; }
+  .note { background: var(--blue-dim); border: 1px solid rgba(58,134,255,0.2); border-radius: 10px; padding: 14px 18px; margin: 16px 0; display: flex; gap: 10px; }
+  .note p { color: #93c5fd; margin: 0; font-size: 13px; }
+  .tip { background: var(--primary-dim); border: 1px solid rgba(110,231,183,0.2); border-radius: 10px; padding: 14px 18px; margin: 16px 0; display: flex; gap: 10px; }
+  .tip p { color: var(--primary); margin: 0; font-size: 13px; }
+
+  /* ── Bug tracker ── */
+  .bug-list { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .bug { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; display: flex; gap: 14px; align-items: flex-start; }
+  .bug-id { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); border-radius: 6px; font-family: var(--mono); font-size: 11px; padding: 2px 8px; flex-shrink: 0; margin-top: 2px; }
+  .bug-body h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .bug-body p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  /* ── Todo ── */
+  .todo-list { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+  .todo { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+  .todo .check { width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--muted2); flex-shrink: 0; }
+  .todo.done .check { background: var(--primary); border-color: var(--primary); display: flex; align-items: center; justify-content: center; }
+  .todo.done .check::after { content: '✓'; color: #111; font-size: 10px; font-weight: 800; }
+  .todo.done span { color: var(--muted); text-decoration: line-through; }
+  .priority { margin-left: auto; font-size: 10px; padding: 2px 8px; border-radius: 99px; border: 1px solid; flex-shrink: 0; }
+  .priority.high { color: #f87171; border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.07); }
+  .priority.med { color: #fbbf24; border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.07); }
+  .priority.low { color: #888; border-color: #333; background: #1a1a1a; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+    main { padding: 32px 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .flow { gap: 4px; }
+    .arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- ── Sidebar ─────────────────────────────────────────── -->
+<aside>
+  <div class="logo">
+    <h1>🎨 TussyPlop <span class="badge">MVP</span></h1>
+    <span>AI Color Palette Generator</span>
+  </div>
+
+  <div class="nav-section">Inicio</div>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#como-funciona">Cómo funciona</a>
+
+  <div class="nav-section">Stack</div>
+  <a href="#stack">Tecnologías</a>
+  <a href="#arquitectura">Arquitectura</a>
+  <a href="#estructura">Estructura del proyecto</a>
+
+  <div class="nav-section">Setup</div>
+  <a href="#setup-windows">Windows</a>
+  <a href="#setup-android">Android</a>
+
+  <div class="nav-section">Referencia</div>
+  <a href="#embedding-service">EmbeddingService</a>
+  <a href="#color-library">Color Library</a>
+  <a href="#palette-storage">PaletteStorage</a>
+
+  <div class="nav-section">Estado</div>
+  <a href="#bugs">Bugs conocidos</a>
+  <a href="#roadmap">Roadmap</a>
+</aside>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>TussyPlop</h1>
+    <p>Generador de paletas de color semántico. Describe un mood en lenguaje natural — la IA encuentra los colores que le corresponden, completamente on-device.</p>
+    <div class="hero-badges">
+      <span class="chip green"><span class="dot"></span> MVP Funcional</span>
+      <span class="chip blue">Flutter 3.9+</span>
+      <span class="chip gray">Windows x64</span>
+      <span class="chip gray">Android</span>
+      <span class="chip gray">EmbeddingGemma-300M</span>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2><span class="icon">🧠</span> Overview</h2>
+    <p class="lead">TussyPlop nació de un problema real: elegir paletas de color de manera intuitiva sin depender de los colores "fáciles" que ofrece un selector de color estándar.</p>
+    <p>En lugar de ruedas de color o combinaciones matemáticas, TussyPlop usa embeddings semánticos para entender <em>el significado</em> de lo que describes — y mapear ese significado a colores reales.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>🔒 100% On-Device</h4>
+        <p>El modelo EmbeddingGemma-300M corre localmente. Sin llamadas a API, sin internet en runtime, sin costos.</p>
+      </div>
+      <div class="card">
+        <h4>🌐 Lenguaje Natural</h4>
+        <p>Escribe "atardecer tropical", "cyberpunk nocturno" o "café cozy" — el modelo lo entiende en cualquier idioma.</p>
+      </div>
+      <div class="card">
+        <h4>🎨 ~150 Colores Curados</h4>
+        <p>Librería de colores con nombre, descripción semántica y valores HEX/RGB/HSL pre-indexados.</p>
+      </div>
+      <div class="card">
+        <h4>⚡ Búsqueda Coseno</h4>
+        <p>Similaridad coseno entre el embedding de tu texto y los embeddings pre-computados de cada color.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona">
+    <h2><span class="icon">⚙️</span> Cómo funciona</h2>
+    <p>El pipeline completo desde que el usuario escribe hasta que ve su paleta:</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="label">Usuario</div>
+        <div class="val">Texto</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step highlight">
+        <div class="label">GemmaEmbedder</div>
+        <div class="val">Query Embedding</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step">
+        <div class="label">Color Library</div>
+        <div class="val">~150 Embeddings</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step highlight">
+        <div class="label">Cosine Similarity</div>
+        <div class="val">Top K Match</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-step">
+        <div class="label">UI</div>
+        <div class="val">Paleta</div>
+      </div>
+    </div>
+
+    <h3>Startup (primera vez)</h3>
+    <p>Al abrir la app por primera vez, ocurren tres pasos en orden:</p>
+    <div class="card">
+      <p style="margin:0; font-size:13px; color:#aaa;"><strong style="color:#e8e8e8;">1. Descarga del modelo</strong> — Se descarga EmbeddingGemma-300M (~300MB) desde HuggingFace con soporte de reanudación (<code style="font-family:var(--mono); font-size:12px; color:var(--primary)">resume: true</code>) y hasta 4 conexiones paralelas.</p>
+    </div>
+    <div class="card">
+      <p style="margin:0; font-size:13px; color:#aaa;"><strong style="color:#e8e8e8;">2. Pre-cómputo de embeddings</strong> — Cada color de la librería se embede en lotes de 10 para evitar picos de memoria en Android. Los embeddings quedan en memoria para búsqueda rápida.</p>
+    </div>
+    <div class="card">
+      <p style="margin:0; font-size:13px; color:#aaa;"><strong style="color:#e8e8e8;">3. Listo</strong> — La pantalla de carga desaparece y el editor queda disponible. Las siguientes sesiones solo repiten el paso 2 (el modelo ya está en caché).</p>
+    </div>
+
+    <h3>En cada consulta</h3>
+    <pre><code><span class="cm">// EmbeddingService.findPalette()</span>
+<span class="kw">final</span> query = <span class="fn">GemmaEmbedder</span>.<span class="fn">formatQuery</span>(query: text);
+<span class="kw">final</span> queryEmbedding = _embedder.<span class="fn">embed</span>(texts: [query]).first;
+
+<span class="cm">// Cosine similarity contra toda la librería</span>
+<span class="kw">for</span> (<span class="kw">final</span> color <span class="kw">in</span> _colors) {
+  <span class="kw">final</span> score = <span class="fn">_cosineSimilarity</span>(queryEmbedding, color.embedding);
+  scored.<span class="fn">add</span>(<span class="type">ScoredColor</span>(color: color, score: score));
+}
+
+scored.<span class="fn">sort</span>((a, b) => b.score.<span class="fn">compareTo</span>(a.score));
+<span class="kw">return</span> scored.<span class="fn">take</span>(topK).<span class="fn">toList</span>();
+<div class="code-label">embedding_service.dart</div></code></pre>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <h2><span class="icon">🧱</span> Stack</h2>
+    <table class="stack">
+      <thead>
+        <tr>
+          <th>Capa</th>
+          <th>Tecnología</th>
+          <th>Notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Framework</td>
+          <td>Flutter 3.9+ (Dart)</td>
+          <td>Material 3, dark theme</td>
+        </tr>
+        <tr>
+          <td>Modelo AI</td>
+          <td>EmbeddingGemma-300M (ONNX)</td>
+          <td>HuggingFace: <span class="tag">onnx-community/embeddinggemma-300m-ONNX</span></td>
+        </tr>
+        <tr>
+          <td>Plugin</td>
+          <td>flutter_embedder v0.1.7</td>
+          <td>Rust FFI via flutter_rust_bridge</td>
+        </tr>
+        <tr>
+          <td>Inference</td>
+          <td>ort 2.0.0-rc.11</td>
+          <td>ONNX Runtime, <span class="tag">load-dynamic</span></td>
+        </tr>
+        <tr>
+          <td>Runtime</td>
+          <td>ONNX Runtime v1.23.0</td>
+          <td>API version 23 obligatoria</td>
+        </tr>
+        <tr>
+          <td>Storage</td>
+          <td>shared_preferences</td>
+          <td>Paletas guardadas, JSON serializado</td>
+        </tr>
+        <tr>
+          <td>Plataformas</td>
+          <td>Windows x64, Android (min SDK 24)</td>
+          <td>Android: AAR via Maven. Windows: DLL manual</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn">
+      <div class="icon">⚠️</div>
+      <p><strong>Versión crítica:</strong> <code style="font-family:var(--mono)">ort-sys-2.0.0-rc.11</code> requiere exactamente <strong>ONNX Runtime v1.23.0</strong>. Las versiones v1.20.x y anteriores crashean con el error <code style="font-family:var(--mono)">OrtGetApiBase: GetProcAddress error 127</code>.</p>
+    </div>
+  </section>
+
+  <!-- ARQUITECTURA -->
+  <section id="arquitectura">
+    <h2><span class="icon">🗺️</span> Arquitectura</h2>
+    <p>Flujo de inicialización desde el entry point:</p>
+    <pre><code>main.dart
+  └─ <span class="fn">initFlutterEmbedder</span>(path)   <span class="cm">← path absoluto en Windows</span>
+       └─ RustLib.<span class="fn">init</span>() + <span class="fn">initOrt</span>()
+            │
+            ▼
+  <span class="type">HomeScreen</span>
+  └─ EmbeddingService.<span class="fn">initialize</span>()
+       └─ <span class="type">ModelManager</span>.<span class="fn">withDefaultCacheDir</span>()
+            └─ <span class="fn">fromHuggingFace</span>()           <span class="cm">← descarga + cache</span>
+                 │
+                 ▼
+            <span class="type">GemmaEmbedder</span>.<span class="fn">create</span>()
+                 └─ <span class="fn">_precomputeColorEmbeddings</span>()  <span class="cm">← batches de 10</span>
+                      │
+                      ▼
+            EmbeddingService.<span class="fn">findPalette</span>()   <span class="cm">← cosine similarity</span>
+<div class="code-label">flujo completo</div></code></pre>
+
+    <h3>Decisiones de diseño</h3>
+    <div class="card">
+      <h4>try-catch en main()</h4>
+      <p>La inicialización nativa está envuelta en try-catch para garantizar que <code style="font-family:var(--mono)">runApp()</code> siempre se ejecuta. Si el native layer falla, la app llega al loading screen y muestra el error en lugar de crashear silenciosamente.</p>
+    </div>
+    <div class="card">
+      <h4>load-dynamic en Windows</h4>
+      <p>El crate <code style="font-family:var(--mono)">ort</code> carga <code style="font-family:var(--mono)">onnxruntime.dll</code> en runtime (no linkeo estático). Requiere que la DLL esté junto al ejecutable. Se resuelve el path usando <code style="font-family:var(--mono)">Platform.resolvedExecutable</code>.</p>
+    </div>
+    <div class="card">
+      <h4>Batches de 10 en pre-cómputo</h4>
+      <p>Los ~150 colores se embeden en grupos de 10 para evitar picos de memoria en dispositivos Android con RAM limitada. El progreso se reporta en tiempo real al loading screen.</p>
+    </div>
+  </section>
+
+  <!-- ESTRUCTURA -->
+  <section id="estructura">
+    <h2><span class="icon">📁</span> Estructura del proyecto</h2>
+    <pre><code>tussy_plop/
+├── <span class="fn">lib/</span>
+│   ├── main.dart              <span class="cm">← entry point, init platform-specific</span>
+│   ├── app.dart               <span class="cm">← MaterialApp, theme, dark mode</span>
+│   ├── <span class="fn">models/</span>
+│   │   └── color_entry.dart   <span class="cm">← ColorEntry + embedding field</span>
+│   ├── <span class="fn">screens/</span>
+│   │   └── home_screen.dart   <span class="cm">← Editor tab + Saved tab</span>
+│   ├── <span class="fn">services/</span>
+│   │   ├── embedding_service.dart  <span class="cm">← GemmaEmbedder + cosine search</span>
+│   │   └── palette_storage.dart    <span class="cm">← SharedPreferences JSON</span>
+│   └── <span class="fn">widgets/</span>
+│       ├── color_swatch_card.dart  <span class="cm">← tarjeta individual con valores</span>
+│       └── palette_strip.dart      <span class="cm">← preview horizontal de paleta</span>
+│
+├── <span class="fn">assets/</span>
+│   └── color_library.json     <span class="cm">← ~150 colores con descripciones</span>
+│
+├── <span class="fn">scripts/</span>
+│   └── post_build_windows.ps1 <span class="cm">← copia onnxruntime.dll post-build</span>
+│
+├── <span class="fn">android/</span>                   <span class="cm">← min SDK 24, ONNX via Maven AAR</span>
+└── <span class="fn">windows/</span>                   <span class="cm">← CMake, runner Win32</span>
+<div class="code-label">árbol del proyecto</div></code></pre>
+  </section>
+
+  <!-- SETUP WINDOWS -->
+  <section id="setup-windows">
+    <h2><span class="icon">🪟</span> Setup — Windows</h2>
+
+    <div class="warn">
+      <div class="icon">⚠️</div>
+      <p>Cada <code style="font-family:var(--mono)">flutter build windows</code> limpia el directorio <code style="font-family:var(--mono)">Release/</code>. El script post-build debe ejecutarse después de <strong>cada</strong> compilación.</p>
+    </div>
+
+    <h3>1. Instalar dependencias</h3>
+    <pre><code><span class="fn">flutter</span> pub get
+<div class="code-label">terminal</div></code></pre>
+
+    <h3>2. Build</h3>
+    <pre><code><span class="fn">flutter</span> build windows
+<div class="code-label">terminal</div></code></pre>
+
+    <h3>3. Post-build (obligatorio)</h3>
+    <pre><code><span class="cm"># Descarga ORT si no lo tienes aún</span>
+<span class="cm"># https://github.com/microsoft/onnxruntime/releases/tag/v1.23.0</span>
+<span class="cm"># Extrae en $env:TEMP\onnxruntime123\</span>
+
+.\scripts\<span class="fn">post_build_windows</span>.ps1
+<div class="code-label">PowerShell</div></code></pre>
+
+    <h3>Bug: CMake typo en flutter_embedder</h3>
+    <p>La versión <span class="tag">flutter_embedder v0.1.7</span> tiene un typo en <code style="font-family:var(--mono)">windows/CMakeLists.txt</code> que impide que la DLL se bundle automáticamente:</p>
+    <pre><code><span class="cm"># En .plugin_symlinks/flutter_embedder/windows/CMakeLists.txt</span>
+
+<span class="cm"># ❌ Incorrecto (typo):</span>
+<span class="kw">set</span>(<span class="type">flutter_embedding_bundled_libraries</span> ...)
+
+<span class="cm"># ✅ Correcto:</span>
+<span class="kw">set</span>(<span class="type">flutter_embedder_bundled_libraries</span> ...)
+<div class="code-label">CMakeLists.txt</div></code></pre>
+
+    <div class="note">
+      <p>⚡ Este fix se pierde con <code style="font-family:var(--mono)">flutter clean</code>. Hay que reaplicarlo manualmente. Ver <a href="#roadmap" style="color:#93c5fd">Roadmap</a> para la solución permanente.</p>
+    </div>
+  </section>
+
+  <!-- SETUP ANDROID -->
+  <section id="setup-android">
+    <h2><span class="icon">🤖</span> Setup — Android</h2>
+    <p>Android es más sencillo — ONNX Runtime se incluye automáticamente vía Maven AAR:</p>
+
+    <pre><code><span class="cm">// android/app/build.gradle.kts</span>
+dependencies {
+  implementation(<span class="str">"com.microsoft.onnxruntime:onnxruntime-android:1.23.0"</span>)
+}
+<div class="code-label">build.gradle.kts</div></code></pre>
+
+    <pre><code><span class="fn">flutter</span> build apk
+<div class="code-label">terminal</div></code></pre>
+
+    <div class="tip">
+      <p>✅ No requiere pasos post-build. La DLL/SO se bundlea automáticamente en el APK.</p>
+    </div>
+
+    <h3>Requisitos</h3>
+    <div class="card">
+      <p><strong>min SDK:</strong> 24 (Android 7.0 Nougat) — requerido por ONNX Runtime Android.</p>
+    </div>
+    <div class="card">
+      <p><strong>JVM heap:</strong> configurado en <code style="font-family:var(--mono)">gradle.properties</code> con <code style="font-family:var(--mono)">-Xmx8G</code> para manejar el build con el modelo pesado.</p>
+    </div>
+  </section>
+
+  <!-- EMBEDDING SERVICE -->
+  <section id="embedding-service">
+    <h2><span class="icon">🔬</span> EmbeddingService</h2>
+    <p>Servicio central que gestiona el ciclo de vida del modelo y la búsqueda semántica.</p>
+
+    <h3>API pública</h3>
+    <table class="stack">
+      <thead><tr><th>Miembro</th><th>Tipo</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code style="font-family:var(--mono)">isReady</code></td><td>bool</td><td>True cuando el modelo está cargado y los embeddings pre-computados.</td></tr>
+        <tr><td><code style="font-family:var(--mono)">status</code></td><td>String</td><td>Mensaje de estado para la UI de loading.</td></tr>
+        <tr><td><code style="font-family:var(--mono)">initialize()</code></td><td>Future&lt;void&gt;</td><td>Descarga modelo + pre-computa color embeddings. Reporta progreso via callback.</td></tr>
+        <tr><td><code style="font-family:var(--mono)">findPalette()</code></td><td>List&lt;ScoredColor&gt;</td><td>Embede el texto y retorna Top K colores por similitud coseno.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>ScoredColor</h3>
+    <pre><code><span class="kw">class</span> <span class="type">ScoredColor</span> {
+  <span class="kw">final</span> <span class="type">ColorEntry</span> color;  <span class="cm">// datos del color (hex, rgb, hsl, nombre)</span>
+  <span class="kw">final</span> <span class="type">double</span> score;     <span class="cm">// 0.0 – 1.0, similitud coseno</span>
+}
+<div class="code-label">embedding_service.dart</div></code></pre>
+
+    <h3>Similitud coseno</h3>
+    <pre><code><span class="type">double</span> <span class="fn">_cosineSimilarity</span>(<span class="type">List</span>&lt;<span class="type">double</span>&gt; a, <span class="type">List</span>&lt;<span class="type">double</span>&gt; b) {
+  <span class="kw">var</span> dot = <span class="num">0.0</span>, normA = <span class="num">0.0</span>, normB = <span class="num">0.0</span>;
+  <span class="kw">for</span> (<span class="kw">var</span> i = <span class="num">0</span>; i &lt; a.length; i++) {
+    dot  += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
+  }
+  <span class="kw">return</span> sqrt(normA) * sqrt(normB) &gt; <span class="num">0</span>
+    ? dot / (sqrt(normA) * sqrt(normB))
+    : <span class="num">0.0</span>;
+}
+<div class="code-label">embedding_service.dart</div></code></pre>
+  </section>
+
+  <!-- COLOR LIBRARY -->
+  <section id="color-library">
+    <h2><span class="icon">🎨</span> Color Library</h2>
+    <p>Archivo <span class="tag">assets/color_library.json</span> — ~150 colores curados con descripciones semánticas.</p>
+
+    <h3>Estructura por entrada</h3>
+    <pre><code>{
+  <span class="str">"name"</span>: <span class="str">"Tropical Sunset"</span>,
+  <span class="str">"hex"</span>: <span class="str">"#FF6B35"</span>,
+  <span class="str">"description"</span>: <span class="str">"warm orange, tropical, sunset, beach, vibrant energy"</span>
+}
+<div class="code-label">color_library.json</div></code></pre>
+
+    <div class="tip">
+      <p>💡 La calidad de la descripción semántica determina directamente la calidad del match. Usar varios sinónimos y conceptos asociados mejora los resultados.</p>
+    </div>
+
+    <h3>Cómo se indexa</h3>
+    <p>En el pre-cómputo, cada color se formatea con el template de documento de Gemma antes de embeder:</p>
+    <pre><code>GemmaEmbedder.<span class="fn">formatDocument</span>(
+  text: <span class="str">'</span><span class="op">${</span>color.name<span class="op">}</span><span class="str">, </span><span class="op">${</span>color.description<span class="op">}</span><span class="str">'</span>
+)
+<div class="code-label">embedding_service.dart</div></code></pre>
+  </section>
+
+  <!-- PALETTE STORAGE -->
+  <section id="palette-storage">
+    <h2><span class="icon">💾</span> PaletteStorage</h2>
+    <p>Persistencia de paletas guardadas usando <span class="tag">shared_preferences</span>.</p>
+
+    <pre><code><span class="kw">class</span> <span class="type">SavedPalette</span> {
+  <span class="kw">final</span> <span class="type">String</span> id;          <span class="cm">// timestamp ms</span>
+  <span class="kw">final</span> <span class="type">String</span> query;       <span class="cm">// texto original del usuario</span>
+  <span class="kw">final</span> <span class="type">List</span>&lt;<span class="type">String</span>&gt; hexColors;
+  <span class="kw">final</span> <span class="type">List</span>&lt;<span class="type">String</span>&gt; colorNames;
+  <span class="kw">final</span> <span class="type">String</span> date;        <span class="cm">// dd/mm/yyyy</span>
+}
+<div class="code-label">palette_storage.dart</div></code></pre>
+
+    <table class="stack">
+      <thead><tr><th>Método</th><th>Retorna</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code style="font-family:var(--mono)">load()</code></td><td>Future&lt;List&gt;</td><td>Lee y deserializa desde SharedPreferences.</td></tr>
+        <tr><td><code style="font-family:var(--mono)">save(list)</code></td><td>Future&lt;void&gt;</td><td>Serializa a JSON y guarda. Máx 20 paletas.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- BUGS -->
+  <section id="bugs">
+    <h2><span class="icon">🐛</span> Bugs conocidos</h2>
+    <div class="bug-list">
+      <div class="bug">
+        <span class="bug-id">BUG-01</span>
+        <div class="bug-body">
+          <h4>CMake typo en flutter_embedder v0.1.7</h4>
+          <p><code style="font-family:var(--mono)">flutter_embedding_bundled_libraries</code> → <code style="font-family:var(--mono)">flutter_embedder_bundled_libraries</code> en CMakeLists.txt. Impide que la DLL se bundle. Se resetea con <code style="font-family:var(--mono)">flutter clean</code>.</p>
+        </div>
+      </div>
+      <div class="bug">
+        <span class="bug-id">BUG-02</span>
+        <div class="bug-body">
+          <h4>onnxruntime.dll no bundled automáticamente en Windows</h4>
+          <p>Requiere copiar la DLL manualmente después de cada build con <code style="font-family:var(--mono)">post_build_windows.ps1</code>. El directorio Release se limpia en cada build.</p>
+        </div>
+      </div>
+      <div class="bug">
+        <span class="bug-id">BUG-03</span>
+        <div class="bug-body">
+          <h4>resolve_symlinks.ps1 — error no-fatal en build</h4>
+          <p>Error de AppData path durante el build de cargokit. No-fatal, el build continúa correctamente, pero genera ruido en los logs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <h2><span class="icon">🗺️</span> Roadmap</h2>
+    <div class="todo-list">
+      <div class="todo done">
+        <div class="check"></div>
+        <span>Build funcional en Windows x64</span>
+        <span class="priority low">Completado</span>
+      </div>
+      <div class="todo done">
+        <div class="check"></div>
+        <span>Build funcional en Android</span>
+        <span class="priority low">Completado</span>
+      </div>
+      <div class="todo done">
+        <div class="check"></div>
+        <span>UI de paletas con guardar / cargar</span>
+        <span class="priority low">Completado</span>
+      </div>
+      <div class="todo">
+        <div class="check"></div>
+        <span>Automatizar post-build DLL en CMakeLists.txt del proyecto</span>
+        <span class="priority high">Alta</span>
+      </div>
+      <div class="todo">
+        <div class="check"></div>
+        <span>Cache de embeddings pre-computados para startup rápido</span>
+        <span class="priority high">Alta</span>
+      </div>
+      <div class="todo">
+        <div class="check"></div>
+        <span>Probar APK en dispositivo Android físico</span>
+        <span class="priority med">Media</span>
+      </div>
+      <div class="todo">
+        <div class="check"></div>
+        <span>Exportar paleta como imagen PNG</span>
+        <span class="priority med">Media</span>
+      </div>
+      <div class="todo">
+        <div class="check"></div>
+        <span>Share intent para compartir paleta</span>
+        <span class="priority med">Media</span>
+      </div>
+      <div class="todo">
+        <div class="check"></div>
+        <span>Ampliar color library (objetivo: 300+ colores)</span>
+        <span class="priority low">Baja</span>
+      </div>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid var(--border); padding-top:32px; color:var(--muted2); font-size:12px;">
+    TussyPlop — Documentación interna · Actualizado: 2026-02-24 · Status: MVP ✅
+  </div>
+
+</main>
+</div>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id], .hero');
+  const links = document.querySelectorAll('aside a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const id = e.target.id || 'overview';
+        const match = document.querySelector(`aside a[href="#${id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
