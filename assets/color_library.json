@@ -1,0 +1,767 @@
+[
+  {
+    "name": "Crimson",
+    "hex": "#DC143C",
+    "desc": "deep rich red passion intensity fire bold dramatic"
+  },
+  {
+    "name": "Scarlet",
+    "hex": "#FF2400",
+    "desc": "brilliant vivid red orange energy danger urgency"
+  },
+  {
+    "name": "Coral",
+    "hex": "#FF7F50",
+    "desc": "vibrant pinkish orange tropical warm beach summer"
+  },
+  {
+    "name": "Tangerine",
+    "hex": "#F28500",
+    "desc": "saturated zesty orange citrus fruit energy vitamin"
+  },
+  {
+    "name": "Burnt Orange",
+    "hex": "#CC5500",
+    "desc": "deep warm orange autumn rustic earth harvest"
+  },
+  {
+    "name": "Peach",
+    "hex": "#FFCBA4",
+    "desc": "soft warm pinkish orange gentle romantic delicate"
+  },
+  {
+    "name": "Salmon",
+    "hex": "#FA8072",
+    "desc": "pinkish orange soft warm friendly approachable"
+  },
+  {
+    "name": "Gold",
+    "hex": "#FFD700",
+    "desc": "bright metallic yellow wealth luxury premium success"
+  },
+  {
+    "name": "Amber",
+    "hex": "#FFBF00",
+    "desc": "warm golden yellow honey warmth glow cozy"
+  },
+  {
+    "name": "Lemon",
+    "hex": "#FFF44F",
+    "desc": "bright pale yellow fresh citrus clean summer"
+  },
+  {
+    "name": "Lemon Chiffon",
+    "hex": "#FFFACD",
+    "desc": "pale light yellow soft airy dessert delicate"
+  },
+  {
+    "name": "Canary",
+    "hex": "#FFEF00",
+    "desc": "bright vivid yellow cheerful happy optimistic sunny"
+  },
+  {
+    "name": "Mustard",
+    "hex": "#FFDB58",
+    "desc": "deep warm yellow earthy vintage retro kitchen"
+  },
+  {
+    "name": "Lime Green",
+    "hex": "#32CD32",
+    "desc": "bright green fresh zesty energy nature spring"
+  },
+  {
+    "name": "Forest Green",
+    "hex": "#228B22",
+    "desc": "dark shaded green dense forest nature woodland"
+  },
+  {
+    "name": "Emerald",
+    "hex": "#50C878",
+    "desc": "brilliant green precious gemstone luxury rich elegant"
+  },
+  {
+    "name": "Sage",
+    "hex": "#BCB88A",
+    "desc": "muted grayish green herbal calming natural organic"
+  },
+  {
+    "name": "Olive",
+    "hex": "#808000",
+    "desc": "dark yellowish green military earth natural organic"
+  },
+  {
+    "name": "Mint",
+    "hex": "#98FF98",
+    "desc": "light pale green fresh cool clean refreshing"
+  },
+  {
+    "name": "Seafoam",
+    "hex": "#93E9BE",
+    "desc": "light green blue ocean coastal calm serene"
+  },
+  {
+    "name": "Jade",
+    "hex": "#00A86B",
+    "desc": "rich green stone oriental elegant precious wisdom"
+  },
+  {
+    "name": "Pine",
+    "hex": "#01796F",
+    "desc": "dark deep green evergreen forest winter cold"
+  },
+  {
+    "name": "Teal",
+    "hex": "#008080",
+    "desc": "medium blue green sophisticated calming balanced cool"
+  },
+  {
+    "name": "Cyan",
+    "hex": "#00FFFF",
+    "desc": "vibrant greenish blue electric digital neon tech"
+  },
+  {
+    "name": "Aqua",
+    "hex": "#00CED1",
+    "desc": "bright blue green water tropical pool clear"
+  },
+  {
+    "name": "Turquoise",
+    "hex": "#40E0D0",
+    "desc": "greenish blue tropical waters gemstone paradise beach"
+  },
+  {
+    "name": "Sky Blue",
+    "hex": "#87CEEB",
+    "desc": "light pale blue clear daytime sky peaceful open"
+  },
+  {
+    "name": "Baby Blue",
+    "hex": "#89CFF0",
+    "desc": "soft pale blue gentle innocent calm nursery"
+  },
+  {
+    "name": "Powder Blue",
+    "hex": "#B0E0E6",
+    "desc": "very light blue delicate soft winter frost"
+  },
+  {
+    "name": "Cornflower",
+    "hex": "#6495ED",
+    "desc": "medium blue flower cheerful friendly summer meadow"
+  },
+  {
+    "name": "Royal Blue",
+    "hex": "#4169E1",
+    "desc": "deep vivid blue rich bright regal aristocratic"
+  },
+  {
+    "name": "Cobalt",
+    "hex": "#0047AB",
+    "desc": "deep bright blue strong bold confident professional"
+  },
+  {
+    "name": "Navy",
+    "hex": "#000080",
+    "desc": "very dark blue formal authority classic maritime"
+  },
+  {
+    "name": "Sapphire",
+    "hex": "#0F52BA",
+    "desc": "deep lustrous blue gemstone elegant prestigious"
+  },
+  {
+    "name": "Midnight Blue",
+    "hex": "#191970",
+    "desc": "very dark blue night sky deep mysterious"
+  },
+  {
+    "name": "Indigo",
+    "hex": "#4B0082",
+    "desc": "deep rich blue violet spectrum intense mysterious"
+  },
+  {
+    "name": "Periwinkle",
+    "hex": "#CCCCFF",
+    "desc": "light lavender blue soft gentle dreamy romantic"
+  },
+  {
+    "name": "Lavender",
+    "hex": "#E6E6FA",
+    "desc": "light pale purple blue flower gentle calm serene"
+  },
+  {
+    "name": "Lilac",
+    "hex": "#C8A2C8",
+    "desc": "pale purple pinkish soft romantic spring gentle"
+  },
+  {
+    "name": "Plum",
+    "hex": "#DDA0DD",
+    "desc": "reddish purple fruit rich sweet autumn warm"
+  },
+  {
+    "name": "Orchid",
+    "hex": "#DA70D6",
+    "desc": "bright purple pink exotic tropical flower beautiful"
+  },
+  {
+    "name": "Amethyst",
+    "hex": "#9966CC",
+    "desc": "moderate violet purple gemstone spiritual mystic calm"
+  },
+  {
+    "name": "Violet",
+    "hex": "#7F00FF",
+    "desc": "blue purple vivid intense creative artistic imagination"
+  },
+  {
+    "name": "Purple",
+    "hex": "#800080",
+    "desc": "deep rich regal royal luxury sophisticated noble"
+  },
+  {
+    "name": "Magenta",
+    "hex": "#FF00FF",
+    "desc": "purplish red electric vibrant bold neon digital"
+  },
+  {
+    "name": "Fuchsia",
+    "hex": "#FF00FF",
+    "desc": "bright vivid pink purple energetic playful party"
+  },
+  {
+    "name": "Hot Pink",
+    "hex": "#FF69B4",
+    "desc": "bright vivid pink bold energetic fun playful"
+  },
+  {
+    "name": "Rose",
+    "hex": "#FF007F",
+    "desc": "deep pink romantic love valentine beautiful feminine"
+  },
+  {
+    "name": "Blush",
+    "hex": "#DE5D83",
+    "desc": "soft muted pink romantic gentle delicate sweet"
+  },
+  {
+    "name": "Mauve",
+    "hex": "#E0B0FF",
+    "desc": "pale purple pink dusty vintage romantic elegant"
+  },
+  {
+    "name": "Dusty Rose",
+    "hex": "#DCAE96",
+    "desc": "muted pinkish brown vintage romantic soft warm"
+  },
+  {
+    "name": "Ivory",
+    "hex": "#FFFFF0",
+    "desc": "off white warm elegant classic pure clean minimal"
+  },
+  {
+    "name": "Cream",
+    "hex": "#FFFDD0",
+    "desc": "warm yellowish white soft gentle classic elegant"
+  },
+  {
+    "name": "Beige",
+    "hex": "#F5F5DC",
+    "desc": "pale sandy warm neutral tone natural simple"
+  },
+  {
+    "name": "Khaki",
+    "hex": "#C3B091",
+    "desc": "tan brownish warm military safari earth"
+  },
+  {
+    "name": "Taupe",
+    "hex": "#483C32",
+    "desc": "dark grayish brown sophisticated neutral warm modern"
+  },
+  {
+    "name": "Sand",
+    "hex": "#C2B280",
+    "desc": "warm tan beach desert natural earth dry"
+  },
+  {
+    "name": "Caramel",
+    "hex": "#FFD59A",
+    "desc": "warm sweet golden brown cozy delicious dessert"
+  },
+  {
+    "name": "Chocolate",
+    "hex": "#7B3F00",
+    "desc": "dark rich brown sweet warm indulgent deep"
+  },
+  {
+    "name": "Espresso",
+    "hex": "#3C1414",
+    "desc": "very dark brown coffee intense rich sophisticated"
+  },
+  {
+    "name": "Rust",
+    "hex": "#B7410E",
+    "desc": "dark reddish brown autumn decay vintage industrial"
+  },
+  {
+    "name": "Terracotta",
+    "hex": "#E2725B",
+    "desc": "earthy reddish orange clay mediterranean warm"
+  },
+  {
+    "name": "Sienna",
+    "hex": "#A0522D",
+    "desc": "brownish red earth pigment natural warm rustic"
+  },
+  {
+    "name": "Bronze",
+    "hex": "#CD7F32",
+    "desc": "metallic brown copper tin warm metal antique"
+  },
+  {
+    "name": "Copper",
+    "hex": "#B87333",
+    "desc": "metallic reddish brown warm industrial patina"
+  },
+  {
+    "name": "Cinnamon",
+    "hex": "#D2691E",
+    "desc": "warm reddish brown spice cozy autumn kitchen"
+  },
+  {
+    "name": "Slate Gray",
+    "hex": "#708090",
+    "desc": "medium gray slight blue rock neutral modern cool"
+  },
+  {
+    "name": "Charcoal",
+    "hex": "#36454F",
+    "desc": "dark almost black gray industrial modern minimal"
+  },
+  {
+    "name": "Graphite",
+    "hex": "#383838",
+    "desc": "very dark gray metallic pencil professional sleek"
+  },
+  {
+    "name": "Silver",
+    "hex": "#C0C0C0",
+    "desc": "metallic gray polished modern clean technology"
+  },
+  {
+    "name": "Pewter",
+    "hex": "#8E9496",
+    "desc": "medium dark gray metallic warm industrial vintage"
+  },
+  {
+    "name": "Ash",
+    "hex": "#B2BEB5",
+    "desc": "light gray green subtle muted neutral calm"
+  },
+  {
+    "name": "Pearl",
+    "hex": "#EAE0C8",
+    "desc": "off white iridescent luxury elegant precious soft"
+  },
+  {
+    "name": "Onyx",
+    "hex": "#353839",
+    "desc": "deep rich black subtle dark volcanic glass"
+  },
+  {
+    "name": "Obsidian",
+    "hex": "#000000",
+    "desc": "pure deep black dark void mysterious powerful"
+  },
+  {
+    "name": "Jet Black",
+    "hex": "#0A0A0A",
+    "desc": "deepest black sleek modern luxury premium bold"
+  },
+  {
+    "name": "Snow White",
+    "hex": "#FFFAFA",
+    "desc": "purest white snow clean fresh winter minimal"
+  },
+  {
+    "name": "Neon Green",
+    "hex": "#39FF14",
+    "desc": "electric bright green fluorescent party nightclub rave"
+  },
+  {
+    "name": "Neon Pink",
+    "hex": "#FF6EC7",
+    "desc": "electric bright pink fluorescent party nightlife fun"
+  },
+  {
+    "name": "Neon Blue",
+    "hex": "#1B03A3",
+    "desc": "electric deep blue glow digital futuristic cyber"
+  },
+  {
+    "name": "Neon Yellow",
+    "hex": "#DFFF00",
+    "desc": "electric bright yellow chartreuse glow warning"
+  },
+  {
+    "name": "Neon Orange",
+    "hex": "#FF5F1F",
+    "desc": "electric bright orange fluorescent vibrant energy"
+  },
+  {
+    "name": "Sunset Orange",
+    "hex": "#FD5E53",
+    "desc": "warm glowing orange red sunset beach evening dusk"
+  },
+  {
+    "name": "Sunrise Pink",
+    "hex": "#FFCF48",
+    "desc": "golden warm pink sunrise dawn morning hope"
+  },
+  {
+    "name": "Twilight Purple",
+    "hex": "#4E387E",
+    "desc": "deep purple blue dusk evening dreamy mysterious"
+  },
+  {
+    "name": "Ocean Blue",
+    "hex": "#0077BE",
+    "desc": "deep bright blue ocean sea water depth vast"
+  },
+  {
+    "name": "Storm Gray",
+    "hex": "#717C89",
+    "desc": "dark blue gray thunder clouds moody dramatic"
+  },
+  {
+    "name": "Rain Blue",
+    "hex": "#5B92E5",
+    "desc": "medium soft blue rain water drops melancholy"
+  },
+  {
+    "name": "Moss Green",
+    "hex": "#8A9A5B",
+    "desc": "muted earthy green nature woodland forest organic"
+  },
+  {
+    "name": "Leaf Green",
+    "hex": "#4CBB17",
+    "desc": "bright vivid green living plant nature fresh"
+  },
+  {
+    "name": "Cherry Red",
+    "hex": "#DE3163",
+    "desc": "bright deep red cherry fruit sweet vivid"
+  },
+  {
+    "name": "Wine Red",
+    "hex": "#722F37",
+    "desc": "deep dark red wine burgundy elegant sophisticated"
+  },
+  {
+    "name": "Burgundy",
+    "hex": "#800020",
+    "desc": "deep dark red brown wine luxury formal regal"
+  },
+  {
+    "name": "Maroon",
+    "hex": "#800000",
+    "desc": "dark brownish red serious formal traditional autumn"
+  },
+  {
+    "name": "Raspberry",
+    "hex": "#E30B5C",
+    "desc": "vivid pinkish red berry sweet fresh tangy"
+  },
+  {
+    "name": "Strawberry",
+    "hex": "#FC5A8D",
+    "desc": "bright pinkish red berry sweet summer dessert"
+  },
+  {
+    "name": "Bubblegum",
+    "hex": "#FFC1CC",
+    "desc": "light pink playful sweet candy childhood fun"
+  },
+  {
+    "name": "Cotton Candy",
+    "hex": "#FFBCD9",
+    "desc": "pale pink sweet fluffy carnival fair playful"
+  },
+  {
+    "name": "Pastel Pink",
+    "hex": "#FFD1DC",
+    "desc": "very soft pink gentle delicate romantic dreamy"
+  },
+  {
+    "name": "Pastel Blue",
+    "hex": "#AEC6CF",
+    "desc": "very soft blue gentle calm serene peaceful"
+  },
+  {
+    "name": "Pastel Green",
+    "hex": "#77DD77",
+    "desc": "very soft green gentle fresh spring delicate"
+  },
+  {
+    "name": "Pastel Yellow",
+    "hex": "#FDFD96",
+    "desc": "very soft yellow gentle cheerful warm sunny"
+  },
+  {
+    "name": "Pastel Purple",
+    "hex": "#B39EB5",
+    "desc": "very soft purple gentle elegant calm dreamy"
+  },
+  {
+    "name": "Pastel Orange",
+    "hex": "#FFB347",
+    "desc": "very soft orange gentle warm cozy friendly"
+  },
+  {
+    "name": "Arctic Blue",
+    "hex": "#82EEFD",
+    "desc": "icy bright blue frozen cold winter glacier"
+  },
+  {
+    "name": "Ice Blue",
+    "hex": "#99C5C4",
+    "desc": "pale cold blue green frost winter frozen"
+  },
+  {
+    "name": "Glacier",
+    "hex": "#80B3C4",
+    "desc": "cool blue gray frozen ice mountain pristine"
+  },
+  {
+    "name": "Volcanic Red",
+    "hex": "#CF1020",
+    "desc": "intense fiery red lava volcano explosive powerful"
+  },
+  {
+    "name": "Lava Orange",
+    "hex": "#CF4216",
+    "desc": "deep glowing orange molten hot fire intense"
+  },
+  {
+    "name": "Earth Brown",
+    "hex": "#7B553A",
+    "desc": "warm natural brown soil ground rustic organic"
+  },
+  {
+    "name": "Clay",
+    "hex": "#B66A50",
+    "desc": "warm reddish brown earthy pottery handmade artisan"
+  },
+  {
+    "name": "Desert Sand",
+    "hex": "#EDC9AF",
+    "desc": "warm pale tan dry arid endless sun heat"
+  },
+  {
+    "name": "Tropical Green",
+    "hex": "#00A550",
+    "desc": "vivid bright green lush jungle tropical rainforest"
+  },
+  {
+    "name": "Palm Green",
+    "hex": "#206B33",
+    "desc": "deep green leaf tropical island paradise vacation"
+  },
+  {
+    "name": "Paradise Blue",
+    "hex": "#007BA7",
+    "desc": "bright cerulean blue tropical beach paradise clear"
+  },
+  {
+    "name": "Lagoon",
+    "hex": "#3AB09E",
+    "desc": "blue green tropical water calm clear shallow"
+  },
+  {
+    "name": "Driftwood",
+    "hex": "#AF8751",
+    "desc": "warm gray brown weathered beach coastal natural"
+  },
+  {
+    "name": "Seashell",
+    "hex": "#FFF5EE",
+    "desc": "pale pinkish white ocean beach delicate natural"
+  },
+  {
+    "name": "Mango",
+    "hex": "#FF8243",
+    "desc": "bright warm orange fruit tropical sweet juicy"
+  },
+  {
+    "name": "Papaya",
+    "hex": "#FFEFD5",
+    "desc": "pale warm orange cream tropical fruit gentle"
+  },
+  {
+    "name": "Avocado",
+    "hex": "#568203",
+    "desc": "dark yellow green fruit fresh healthy organic"
+  },
+  {
+    "name": "Pistachio",
+    "hex": "#93C572",
+    "desc": "light yellow green nut fresh delicate natural"
+  },
+  {
+    "name": "Espresso Brown",
+    "hex": "#4E312D",
+    "desc": "rich dark brown coffee intense morning bitter"
+  },
+  {
+    "name": "Mocha",
+    "hex": "#967969",
+    "desc": "medium warm brown coffee milk chocolate cozy"
+  },
+  {
+    "name": "Cappuccino",
+    "hex": "#A67B5B",
+    "desc": "warm light brown coffee cream foam morning"
+  },
+  {
+    "name": "Vintage Rose",
+    "hex": "#C08081",
+    "desc": "muted dusty pink vintage retro romantic antique"
+  },
+  {
+    "name": "Dusty Blue",
+    "hex": "#6B8E9B",
+    "desc": "muted gray blue vintage calm serene modern"
+  },
+  {
+    "name": "Old Gold",
+    "hex": "#CFB53B",
+    "desc": "dark warm yellow metallic vintage antique classic"
+  },
+  {
+    "name": "Antique White",
+    "hex": "#FAEBD7",
+    "desc": "warm off white cream vintage classic elegant"
+  },
+  {
+    "name": "Warm Gray",
+    "hex": "#9A8C98",
+    "desc": "soft brownish gray warm neutral modern sophisticated"
+  },
+  {
+    "name": "Cool Gray",
+    "hex": "#8D99AE",
+    "desc": "soft bluish gray cool neutral modern professional"
+  },
+  {
+    "name": "Electric Blue",
+    "hex": "#7DF9FF",
+    "desc": "intense bright blue electric energy digital future"
+  },
+  {
+    "name": "Cyber Yellow",
+    "hex": "#FFD300",
+    "desc": "bright vivid yellow digital tech futuristic gaming"
+  },
+  {
+    "name": "Matrix Green",
+    "hex": "#00FF41",
+    "desc": "bright neon green code hacker digital terminal"
+  },
+  {
+    "name": "Synthwave Purple",
+    "hex": "#B537F2",
+    "desc": "vivid bright purple retro wave 80s music neon"
+  },
+  {
+    "name": "Cyberpunk Pink",
+    "hex": "#FF2079",
+    "desc": "hot vivid pink neon futuristic cyber urban night"
+  },
+  {
+    "name": "Chrome",
+    "hex": "#DBE3E5",
+    "desc": "light metallic silver technology modern clean sleek"
+  },
+  {
+    "name": "Hologram",
+    "hex": "#A7D8DE",
+    "desc": "iridescent blue green rainbow futuristic tech"
+  },
+  {
+    "name": "Space Black",
+    "hex": "#1C1C1E",
+    "desc": "near black dark space cosmos universe void"
+  },
+  {
+    "name": "Nebula Purple",
+    "hex": "#522D80",
+    "desc": "deep rich purple space cosmos mysterious celestial"
+  },
+  {
+    "name": "Starlight",
+    "hex": "#FCF6CF",
+    "desc": "pale warm white yellow stars night sky glow"
+  },
+  {
+    "name": "Aurora Green",
+    "hex": "#01FA73",
+    "desc": "vivid green aurora borealis northern lights magic"
+  },
+  {
+    "name": "Aurora Pink",
+    "hex": "#F654A9",
+    "desc": "vivid pink aurora sky magical ethereal wonder"
+  },
+  {
+    "name": "Moonstone",
+    "hex": "#3AA8C1",
+    "desc": "pale blue iridescent mystical moon gem ethereal"
+  },
+  {
+    "name": "Sunflower",
+    "hex": "#FFDA03",
+    "desc": "bright vivid yellow flower sunny cheerful summer"
+  },
+  {
+    "name": "Hibiscus",
+    "hex": "#B6316C",
+    "desc": "deep vivid pink tropical flower exotic bold"
+  },
+  {
+    "name": "Wisteria",
+    "hex": "#C9A0DC",
+    "desc": "soft purple flower romantic spring gentle dreamy"
+  },
+  {
+    "name": "Saffron",
+    "hex": "#F4C430",
+    "desc": "warm yellow orange spice precious exotic cooking"
+  },
+  {
+    "name": "Turmeric",
+    "hex": "#FFD54F",
+    "desc": "warm golden yellow spice healthy natural earthy"
+  },
+  {
+    "name": "Cardamom",
+    "hex": "#AAB69B",
+    "desc": "muted green brown spice warm natural organic"
+  },
+  {
+    "name": "Steel Blue",
+    "hex": "#4682B4",
+    "desc": "medium dark blue gray strong industrial reliable"
+  },
+  {
+    "name": "Denim",
+    "hex": "#1560BD",
+    "desc": "medium rich blue fabric casual comfortable work"
+  },
+  {
+    "name": "Indigo Dye",
+    "hex": "#091F92",
+    "desc": "deep dark blue traditional fabric artisan craft"
+  }
+]
