@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../services/embedding_service.dart';
 import '../services/palette_storage.dart';
-import '../widgets/color_swatch_card.dart';
-import '../widgets/palette_strip.dart';
+import '../widgets/card_hand.dart';
+import '../widgets/tcg_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   double _initProgress = 0.0;
   int _tabIndex = 0; // 0=editor, 1=saved
   int _paletteSize = 5;
+  ColorFormat _colorFormat = ColorFormat.hex;
 
   late AnimationController _pulseController;
 
@@ -50,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       vsync: this,
     )..repeat(reverse: true);
     _loadSaved();
+    _loadFormat();
     _initModel();
   }
 
@@ -59,6 +61,23 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     _focusNode.dispose();
     _pulseController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadFormat() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('color_format') ?? 'hex';
+    setState(() {
+      _colorFormat = ColorFormat.values.firstWhere(
+        (f) => f.name == saved,
+        orElse: () => ColorFormat.hex,
+      );
+    });
+  }
+
+  Future<void> _setFormat(ColorFormat fmt) async {
+    setState(() => _colorFormat = fmt);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('color_format', fmt.name);
   }
 
   Future<void> _loadSaved() async {
@@ -93,7 +112,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     setState(() => _isGenerating = true);
     _focusNode.unfocus();
 
-    // Run in microtask to let UI update
     await Future.delayed(const Duration(milliseconds: 50));
 
     final results = _service.findPalette(text, topK: _paletteSize);
@@ -215,9 +233,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   Widget _buildHeader() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
       child: Row(
         children: [
+          // Logo + title
           const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -225,22 +244,73 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 Text(
                   '🎨 TussyPlop',
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 18,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.5,
                   ),
                 ),
                 Text(
-                  'On-Device AI Color Palette',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF666666)),
+                  'AI Palette Deck',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: Color(0xFF555555),
+                    letterSpacing: 1.5,
+                  ),
                 ),
               ],
             ),
           ),
-          _buildTabButton('Editor', 0),
-          const SizedBox(width: 6),
-          _buildTabButton('Guardadas (${_saved.length})', 1),
+          // Format toggle
+          _buildFormatToggle(),
+          const SizedBox(width: 8),
+          // Tabs
+          _buildTabButton('⚡', 0),
+          const SizedBox(width: 4),
+          _buildTabButton('💾 ${_saved.length}', 1),
         ],
+      ),
+    );
+  }
+
+  Widget _buildFormatToggle() {
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: const Color(0xFF161616),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFF252525)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: ColorFormat.values.map((fmt) {
+          final selected = _colorFormat == fmt;
+          return GestureDetector(
+            onTap: () => _setFormat(fmt),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: selected ? const Color(0xFF2A2A2A) : Colors.transparent,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(
+                  color: selected
+                      ? const Color(0xFF383838)
+                      : Colors.transparent,
+                ),
+              ),
+              child: Text(
+                fmt.name.toUpperCase(),
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                  color: selected
+                      ? const Color(0xFFEEEEEE)
+                      : const Color(0xFF555555),
+                ),
+              ),
+            ),
+          );
+        }).toList(),
       ),
     );
   }
@@ -250,7 +320,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     return GestureDetector(
       onTap: () => setState(() => _tabIndex = index),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: selected
               ? Theme.of(context).colorScheme.primary
@@ -261,7 +331,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         child: Text(
           label,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 11,
             fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
             color: selected ? const Color(0xFF111111) : const Color(0xFF888888),
           ),
@@ -271,130 +341,144 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   }
 
   Widget _buildEditorTab() {
-    return ListView(
-      padding: const EdgeInsets.all(16),
+    return Column(
       children: [
-        // Input area
-        _buildInputCard(),
-        const SizedBox(height: 12),
+        // Input area (compact)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: _buildInputRow(),
+        ),
+        const SizedBox(height: 8),
         // Suggestion chips
-        _buildSuggestionChips(),
-        const SizedBox(height: 16),
-        // Results
-        if (_isGenerating)
-          const Center(
-            child: Padding(
-              padding: EdgeInsets.all(40),
-              child: CircularProgressIndicator(),
-            ),
-          )
-        else if (_results.isNotEmpty) ...[
-          // Palette strip
-          PaletteStrip(colors: _results),
-          const SizedBox(height: 16),
-          // Palette size selector
-          _buildSizeSelector(),
-          const SizedBox(height: 16),
-          // Individual color cards
-          ..._results.map(
-            (r) => Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: ColorSwatchCard(
-                scored: r,
-                onCopy: (text) {
-                  Clipboard.setData(ClipboardData(text: text));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Copiado: $text'),
-                      duration: const Duration(seconds: 1),
-                      behavior: SnackBarBehavior.floating,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: _buildSuggestionChips(),
+        ),
+
+        // Card hand (takes remaining space)
+        Expanded(
+          child: _isGenerating
+              ? const Center(child: CircularProgressIndicator())
+              : _results.isNotEmpty
+              ? Column(
+                  children: [
+                    const SizedBox(height: 8),
+                    // Palette title + save + size selector
+                    _buildPaletteHeader(),
+                    // The hand of cards
+                    Expanded(
+                      child: Center(
+                        child: CardHand(colors: _results, format: _colorFormat),
                       ),
                     ),
-                  );
-                },
-              ),
-            ),
-          ),
-        ],
+                    // Hint
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        'tap para copiar · long-press para expandir',
+                        style: TextStyle(
+                          fontSize: 9,
+                          color: Colors.grey[700],
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              : Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '🃏',
+                        style: TextStyle(fontSize: 48, color: Colors.grey[800]),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Describe un mood para\ngenerar tu mano de colores',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
       ],
     );
   }
 
-  Widget _buildInputCard() {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextField(
+  Widget _buildInputRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: Container(
+            decoration: BoxDecoration(
+              color: const Color(0xFF1A1A1A),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: const Color(0xFF2A2A2A)),
+            ),
+            child: TextField(
               controller: _controller,
               focusNode: _focusNode,
               decoration: InputDecoration(
-                hintText: 'Describe un mood, escena o sentimiento...',
-                hintStyle: TextStyle(color: Colors.grey[700], fontSize: 14),
-                prefixIcon: const Icon(Icons.auto_awesome, size: 20),
+                hintText: 'Mood, escena, sentimiento...',
+                hintStyle: TextStyle(color: Colors.grey[700], fontSize: 13),
+                prefixIcon: const Icon(Icons.auto_awesome, size: 18),
                 suffixIcon: _controller.text.isNotEmpty
                     ? IconButton(
-                        icon: const Icon(Icons.clear, size: 18),
+                        icon: const Icon(Icons.clear, size: 16),
                         onPressed: () {
                           _controller.clear();
                           setState(() {});
                         },
                       )
                     : null,
+                border: InputBorder.none,
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 12,
+                  horizontal: 12,
+                ),
               ),
-              style: const TextStyle(fontSize: 14),
+              style: const TextStyle(fontSize: 13),
               onSubmitted: (_) => _generate(),
               onChanged: (_) => setState(() {}),
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    onPressed: _controller.text.trim().isNotEmpty
-                        ? _generate
-                        : null,
-                    icon: const Icon(Icons.palette, size: 18),
-                    label: const Text('Generar Paleta'),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                  ),
-                ),
-                if (_results.isNotEmpty) ...[
-                  const SizedBox(width: 8),
-                  FilledButton.tonal(
-                    onPressed: _savePalette,
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 12,
-                        horizontal: 16,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    child: const Text('Guardar'),
-                  ),
-                ],
-              ],
-            ),
-          ],
+          ),
         ),
-      ),
+        const SizedBox(width: 8),
+        // Generate button
+        GestureDetector(
+          onTap: _controller.text.trim().isNotEmpty ? _generate : null,
+          child: Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              gradient: _controller.text.trim().isNotEmpty
+                  ? const LinearGradient(
+                      colors: [Color(0xFF6EE7B7), Color(0xFF3A86FF)],
+                    )
+                  : null,
+              color: _controller.text.trim().isEmpty
+                  ? const Color(0xFF1E1E1E)
+                  : null,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              Icons.auto_fix_high,
+              size: 20,
+              color: _controller.text.trim().isNotEmpty
+                  ? const Color(0xFF111111)
+                  : const Color(0xFF555555),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
   Widget _buildSuggestionChips() {
     return SizedBox(
-      height: 34,
+      height: 30,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: _suggestions.length,
@@ -409,15 +493,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               _generate();
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                color: const Color(0xFF1E1E1E),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: const Color(0xFF333333)),
+                color: const Color(0xFF1A1A1A),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFF2A2A2A)),
               ),
               child: Text(
                 _suggestions[i],
-                style: const TextStyle(fontSize: 12, color: Color(0xFF888888)),
+                style: const TextStyle(fontSize: 11, color: Color(0xFF777777)),
               ),
             ),
           );
@@ -426,37 +510,100 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
   }
 
+  Widget _buildPaletteHeader() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+      child: Row(
+        children: [
+          // Palette title
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _controller.text.trim(),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: -0.3,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  '${_results.length} cartas',
+                  style: TextStyle(fontSize: 10, color: Colors.grey[600]),
+                ),
+              ],
+            ),
+          ),
+          // Size selector
+          _buildSizeSelector(),
+          const SizedBox(width: 8),
+          // Save button
+          if (_results.isNotEmpty)
+            GestureDetector(
+              onTap: _savePalette,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF1E1E1E),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: const Color(0xFF333333)),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.save_alt,
+                      size: 14,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Guardar',
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSizeSelector() {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          'Colores: ',
-          style: TextStyle(fontSize: 12, color: Colors.grey[600]),
-        ),
         for (final size in [3, 5, 8])
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 2),
             child: GestureDetector(
               onTap: () {
                 setState(() => _paletteSize = size);
                 if (_controller.text.trim().isNotEmpty) _generate();
               },
               child: Container(
-                width: 32,
-                height: 28,
+                width: 26,
+                height: 24,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: _paletteSize == size
                       ? Theme.of(context).colorScheme.primary
                       : const Color(0xFF242424),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFF333333)),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   '$size',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 10,
                     fontWeight: _paletteSize == size
                         ? FontWeight.w700
                         : FontWeight.w400,
@@ -475,9 +622,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Widget _buildSavedTab() {
     if (_saved.isEmpty) {
       return Center(
-        child: Text(
-          'No hay paletas guardadas aún.',
-          style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('💾', style: TextStyle(fontSize: 40, color: Colors.grey[800])),
+            const SizedBox(height: 12),
+            Text(
+              'No hay paletas guardadas aún',
+              style: TextStyle(fontSize: 14, color: Colors.grey[700]),
+            ),
+          ],
         ),
       );
     }
